@@ -2,6 +2,15 @@
   command = "npm run build"
   publish = "dist"
 
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://fvhynwrfvbkoiozyjfga.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://fvhynwrfvbkoiozyjfga.supabase.co; connect-src 'self' https://fvhynwrfvbkoiozyjfga.supabase.co; media-src 'self' https://fvhynwrfvbkoiozyjfga.supabase.co; frame-ancestors 'none';"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
